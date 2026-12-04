@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spotify.playlist — druid</title>
+<meta name="description" content="druid — curated rap transmissions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06050b; --bg2:#0d0b17; --line:#221d38; --ink:#ece8ff; --muted:#8b85ab;
+    --violet:#a77bff; --violet-d:#5b34c9; --blue:#3f7bff; --green:#3cf2a0;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --disp:"Chakra Petch", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55;
+    min-height:100vh;padding-bottom:180px;overflow-x:hidden}
+  /* manga halftone + grid backdrop */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 85% -10%, rgba(167,123,255,.22), transparent 45%),
+      radial-gradient(circle at -10% 60%, rgba(63,123,255,.14), transparent 40%),
+      radial-gradient(rgba(167,123,255,.13) 1px, transparent 1.4px) 0 0/14px 14px;
+    -webkit-mask-image:linear-gradient(#000 0%, rgba(0,0,0,.5) 60%, #000 100%);}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);mix-blend-mode:overlay}
+  a{color:inherit;text-decoration:none}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* top bar */
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .bar b{color:var(--ink);font-weight:500}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;
+    box-shadow:0 0 10px var(--green);animation:blink 2.4s infinite}
+  @keyframes blink{50%{opacity:.35}}
+
+  /* header */
+  header{padding:72px 0 56px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:var(--blue);background:rgba(63,123,255,.1);
+    border:1px solid rgba(63,123,255,.25);padding:4px 10px;border-radius:4px;text-transform:uppercase}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(48px,9vw,120px);line-height:.9;letter-spacing:-.02em;margin-top:18px}
+  h1 .dotc{color:var(--violet);text-shadow:0 0 24px rgba(167,123,255,.6)}
+  h1 .ghost{display:block;-webkit-text-stroke:1px rgba(167,123,255,.55);color:transparent}
+  .lede{color:var(--muted);max-width:340px;font-size:13px;text-align:right}
+  .lede .jp{display:block;font-family:var(--disp);color:var(--violet);font-size:22px;letter-spacing:.3em;margin-bottom:10px}
+
+  /* section heads */
+  .sec{display:flex;align-items:baseline;gap:18px;margin:64px 0 24px;border-top:1px solid var(--line);padding-top:22px}
+  .sec h2{font-family:var(--disp);font-weight:600;font-size:34px;letter-spacing:-.01em}
+  .sec h2 i{font-style:normal;color:var(--violet)}
+  .sec .count{margin-left:auto;color:var(--muted);font-size:12px;letter-spacing:.12em}
+
+  /* feature: hidden.gems */
+  .feature{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:36px;background:linear-gradient(135deg,rgba(91,52,201,.18),rgba(13,11,23,.6) 60%);
+    border:1px solid var(--line);border-radius:14px;padding:28px;position:relative;overflow:hidden}
+  .feature .cover{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+  .feature h3{font-family:var(--disp);font-size:clamp(36px,5vw,64px);line-height:1;font-weight:700}
+  .feature p{color:var(--muted);margin:14px 0 24px;max-width:46ch}
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:26px}
+  .chip{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:rgba(6,5,11,.55)}
+  .chip b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+  .chip span{color:var(--ink);font-size:12.5px}
+
+  /* artist grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+  .card{position:relative;cursor:pointer;outline:none}
+  .cover{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05);transition:filter .35s, transform .6s}
+  .cover::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg,transparent 55%,rgba(6,5,11,.85)),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+  .cover .play{position:absolute;right:12px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;
+    background:var(--violet);display:grid;place-items:center;transform:translateY(8px);opacity:0;transition:.3s;
+    box-shadow:0 0 0 0 rgba(167,123,255,.6)}
+  .cover .play svg{width:16px;height:16px;fill:#0b0816;margin-left:2px}
+  .card:hover .cover,.card:focus-visible .cover,.feature .cover:hover{transform:translateY(-6px);border-color:var(--violet);
+    box-shadow:0 18px 40px -12px rgba(167,123,255,.45), 0 0 0 1px rgba(167,123,255,.4)}
+  .card:hover img{transform:scale(1.04)}
+  .card:hover .play,.card:focus-visible .play,.feature .cover:hover .play{opacity:1;transform:none}
+  .idx{position:absolute;right:12px;top:12px;z-index:2;font-size:10.5px;letter-spacing:.14em;color:var(--ink);
+    background:rgba(6,5,11,.7);border:1px solid rgba(255,255,255,.12);padding:3px 7px;border-radius:4px;backdrop-filter:blur(4px)}
+  .meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+  .name{font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:.01em}
+  .name .e{font-size:15px;margin-left:6px}
+  .links{display:flex;gap:6px}
+  .lk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);
+    padding:4px 8px;border-radius:4px;transition:.2s}
+  .lk:hover{color:var(--ink);border-color:var(--blue);background:rgba(63,123,255,.12)}
+  .card.on .cover{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 18px 40px -12px rgba(60,242,160,.35)}
+  .card.on .idx{color:var(--green);border-color:rgba(60,242,160,.5)}
+  .card.on .idx::before{content:"▶ ";}
+
+  /* dock player */
+  .dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);width:min(760px,calc(100% - 28px));z-index:40;
+    background:rgba(13,11,23,.92);border:1px solid var(--line);border-radius:16px;padding:10px 10px 4px;
+    box-shadow:0 30px 60px -20px #000, 0 0 0 1px rgba(167,123,255,.15);backdrop-filter:blur(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .dock.open{transform:translate(-50%,0)}
+  .dock .hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;color:var(--muted);padding:2px 6px 8px;text-transform:uppercase}
+  .dock .hd b{color:var(--green);font-weight:500}
+  .dock button{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:11px;padding:3px 8px;border-radius:4px;cursor:pointer}
+  .dock button:hover{color:var(--ink);border-color:var(--violet)}
+  .dock iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+
+  footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:.1em}
+  .cur{display:inline-block;width:8px;height:14px;background:var(--violet);vertical-align:-2px;margin-left:6px;animation:blink 1s steps(1) infinite}
+
+  @media (max-width:760px){
+    header{grid-template-columns:1fr}.lede{text-align:left}
+    .feature{grid-template-columns:1fr;padding:18px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .name{font-size:16px}.links .lk:nth-child(2){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .bar{position:sticky;top:0;z-index:30;background:rgba(6,5,11,.86);backdrop-filter:blur(10px);padding:16px 0;box-shadow:0 0 0 100vmax rgba(6,5,11,.86);clip-path:inset(0 -100vmax)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav a{padding:4px 9px;border:1px solid transparent;border-radius:4px;transition:.2s}
+  .nav a:hover{color:var(--ink);border-color:var(--line);background:rgba(167,123,255,.08)}
+  .nav a b{color:var(--violet)}
+  .sec{scroll-margin-top:70px}
+  .sub{color:var(--muted);font-size:12.5px;margin:-10px 0 22px;max-width:60ch}
+  .moodrow{margin-top:22px}
+  /* duotone for covers that aren't in the violet DA yet — reveals original on hover */
+  .duo .cover img{filter:grayscale(1) contrast(1.2) brightness(.85)}
+  .duo .cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(140deg,#8a4dff,#2b4bff);mix-blend-mode:color;transition:opacity .45s;pointer-events:none}
+  .duo:hover .cover::before,.duo.on .cover::before{opacity:0}
+  .duo:hover .cover img,.duo.on .cover img{filter:none}
+  .grid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .grid.sm .name{font-size:14px}.grid.sm .play{width:38px;height:38px}
+  @media (max-width:760px){.tag{white-space:nowrap}.sec{flex-wrap:wrap;gap:10px 14px;margin-top:48px}.sec h2{font-size:26px;width:100%;order:2}.sec .count{order:1}.wrap{padding:0 18px}.nav a:not(.k){display:none}.grid.sm{grid-template-columns:repeat(3,1fr);gap:10px}.grid.sm .meta .links{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="nav"><a class="k" href="#top"><b>signal</b> //</a><a href="#mood"><b>01</b> mood</a><a href="#artists"><b>02</b> artists</a><a href="#crews"><b>03</b> crews</a><a href="#archives"><b>04</b> archives</a></span>
+    <span><span class="dot"></span>online · <b id="n"></b> playlists</span>
+  </div>
+
+  <header id="top">
+    <div>
+      <span class="tag">#00 — index</span>
+      <h1>spotify<span class="dotc">.</span>playlist<span class="ghost">by druid</span></h1>
+    </div>
+    <p class="lede"><span class="jp">音楽信号</span>Pépites, artistes, crews, archives. Les playlists sont mises à jour régulièrement. Clique une cover pour lancer le player.</p>
+  </header>
+
+  <div class="sec" id="mood"><span class="tag">#01 — mood</span><h2>playlist<i>.</i>mood</h2><span class="count" data-c="mood"></span></div>
+  <section class="feature" id="feature"></section>
+  <section class="grid moodrow" data-g="mood"></section>
+
+  <div class="sec" id="artists"><span class="tag">#02 — artists</span><h2>playlist<i>.</i>artist</h2><span class="count" data-c="artists"></span></div>
+  <section class="grid" data-g="artists"></section>
+
+  <div class="sec" id="crews"><span class="tag">#03 — crews</span><h2>playlist<i>.</i>crew</h2><span class="count" data-c="crews"></span></div>
+  <section class="grid" data-g="crews"></section>
+
+  <div class="sec" id="archives"><span class="tag">#04 — archives</span><h2>certified<i>.</i>druid<i>.</i>shit</h2><span class="count" data-c="arch"></span></div>
+  <p class="sub">// les vieilles compiles. dossier classé, ouvert au public.</p>
+  <section class="grid sm" data-g="arch"></section>
+
+  <footer><span>EOF // end of transmission<span class="cur"></span></span><span><a href="https://open.spotify.com/user/11143147946" target="_blank" rel="noopener">druid sur spotify ↗</a></span></footer>
+</div>
+
+<div class="dock" id="dock">
+  <div class="hd"><span><b>● now playing</b> · <span id="np"></span></span><button id="x">fermer ✕</button></div>
+  <iframe id="player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<script>
+// DATA — pour ajouter une playlist : copie une ligne. Artwork HD : fichier dans ./art/ + champ art. duo:1 = filtre violet (retiré au survol).
+const DATA = {"hg": {"name": "hidden.gems", "e": "💎", "id": "2yrMgvTqhzSNx3626pYaL8", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fc58152224a252d927c54a14"}, "mood": [{"name": "issa.vibe", "e": "🫀", "id": "2c1M5SUZwT3FBYda0fRAkQ", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c530e7b47046c5ac3bf401f90", "art": "art/issa.vibe.jpg"}, {"name": "flavors.2023", "e": "", "id": "1q66gWB6UYO5D3r2wyHAvy", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cf5f8634dcc68bf3505f474e4"}], "artists": [{"name": "playthatboizay", "e": "", "id": "5lOd68chgdmHGmXIViThjf", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c06a753e61d3b8f0a89f5cf45", "art": "art/playthatboizay.jpg"}, {"name": "sos.mula", "e": "🎒", "id": "3K2amgm6vciQ5ealYTodNa", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f55ba7593cd766989e736810", "art": "art/sos.mula.jpg"}, {"name": "z.money", "e": "💤", "id": "4JUjaUpZF74VtK5LvRTEnZ", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da847baf9f3002bf0856506eeac7", "art": "art/z.money.jpg"}, {"name": "babyface.ray", "e": "🌊", "id": "08oItFAssfeaTNkyWk56A7", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845a53fe4273ff461dfaa8119a", "art": "art/babyface.ray.jpg"}, {"name": "valee", "e": "🤧", "id": "2XFNImK72AjnCRBIJBowzA", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8426136f44b1c3af1c98cd4983", "art": "art/valee.jpg", "lore": "https://youtu.be/I7UfNYiCD9M"}, {"name": "young.nudy", "e": "😈", "id": "6igjfdjaqLPimcnEH9jhjL", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8409753a22396e60a160b89ad2", "art": "art/young.nudy.jpg", "lore": "https://youtu.be/waGKjMC29fo"}, {"name": "maxo.kream", "e": "♿️", "id": "5peZBdye7IRFAAO17XbjXm", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c32d57e471b0e39123b36c6c9", "art": "art/maxo.kream.jpg"}, {"name": "sosamann.tsf", "e": "🦍", "id": "4mlqKCdDOFh4epahCtd4nD", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8406a6f98f3651333e3787a693", "art": "art/sosamann.tsf.jpg"}, {"name": "baby.smoove", "e": "🍼", "id": "71kDVSqVDajHSQR2vJRc0Y", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84294f476014e76367b15d4f49", "art": "art/baby.smoove.jpg"}, {"name": "nutso.thugn", "e": "", "id": "3ER5R4UK7sTaguVdBHK4cp", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cb1e1b30ef6135a9050d15db5", "art": "art/nutso.thugn.jpg"}, {"name": "ceo.trayle", "e": "🐍", "id": "0YluKl96J51AmdPOB9lb3W", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c43a831911061242df8cd25e7"}, {"name": "bat.boy.bankie", "e": "✂️", "id": "5ezFXedSo40ELVwvhxESIe", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fc0c2688fb67b2193750bcac", "art": "art/bat.boy.bankie.jpg"}, {"name": "paco.panama", "e": "🇵🇦", "id": "2hvdo4CTKzGjOyGXAejkoJ", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849e6a574e4c84f833ce2b7fdf", "art": "art/paco.panama.jpg", "lore": "https://youtu.be/5zux6M-caR4"}, {"name": "icytwat", "e": "👁‍🗨", "id": "77vV3HiH8NVuYgNq3PwCuY", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da849e0aa5a668d5c3cf6b3afa22", "lore": "https://youtu.be/Xjzm4zNoTu8", "duo": 1}, {"name": "Chief Keef", "e": "🐐", "id": "0ZD5cPdRkxaXQ5sfMkGfJ2", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c026a6ab2d9012fe21ed9f1aa", "duo": 1}, {"name": "fredo.santana", "e": "💯", "id": "56X6BVvaeNDOgMESiXaURC", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c0b06d819405caa05bdd118b5", "duo": 1}, {"name": "lil.wop", "e": "🪦", "id": "4DflGo234mLfk6wNWAV1bq", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c3790e6900ca2a3a4bae5d1f4", "duo": 1}, {"name": "ghostemane", "e": "☿", "id": "43DKgngbqdhJUZE9AmlDx2", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72ce15bb4308789cfc16fcc8fb2", "duo": 1}, {"name": "doe.beezy", "e": "🦅", "id": "14j3fF2bCXgZcZtAIysnj8", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cc1b3b6d665476258fefe4e28", "duo": 1}, {"name": "pe$o.pe$o", "e": "🇲🇽", "id": "0AVOxCVs4p0ukuJ3hGBVcJ", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c5259a05d5acb378bf0ea9a40", "duo": 1}, {"name": "fat.nick", "e": "💥", "id": "2zOk7rjJdmnJDuYeR5EwbB", "img": "https://mosaic.scdn.co/300/ab67616d00001e0244af0e8b8f1ca5ae51ee86adab67616d00001e027c1e1e0bb213e321cb160f62ab67616d00001e02d6d13ba403c847aa114addb3ab67616d00001e02f44fdfdbb4d6e7b87a9b796e", "duo": 1}], "crews": [{"name": "motown.music", "e": "⛽️", "id": "0FT0bfOCHnul9Ynf3Dlz0x", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c9d9a490e00d8f32d9059c137", "art": "art/motown.music.jpg"}, {"name": "van.buren.records", "e": "", "id": "08teZgZpl0PZOx3nMVaZZ5", "img": "https://mosaic.scdn.co/300/ab67616d00001e0208778c8def2db82d6c130883ab67616d00001e0214ef57603fb72a1f4cebdcdbab67616d00001e026e4bb4bbf2bd6f79bf5e757aab67616d00001e02d6fc351f2fd17723c6fe8bd7", "duo": 1}, {"name": "theoutfit.tx", "e": "", "id": "0P5XSMRfdlKY6T0bEVjU6k", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cce03af0f543fd040a2bfaeb0", "duo": 1}, {"name": "Gasolean Music Vol.2", "e": "", "id": "3bLCuIseI0iSnrZ2YcWuOM", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cdb317e24279969a4cd9a17f3", "duo": 1}], "arch": [{"v": "I", "name": "certified.druid.shit", "e": "", "id": "5o4kiOwQE2cRDgmEmMMgpR", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72cd8cd25ff0d98af5cc79035d0", "duo": 1}, {"v": "3", "name": "certified.druid.shit 3", "e": "", "id": "7cjjOHRzgM4wcUUoVEknS1", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c1e9e4d44e6f2abb754f3b6be", "duo": 1}, {"v": "4", "name": "certified.druid.shit 4", "e": "", "id": "4e8CQoeY4zgAeCEdrQT3Zx", "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c99def313e9e12d0bf1ae2a94", "duo": 1}, {"v": "5", "name": "certified.druid.shit 5", "e": "", "id": "1CKF1xGGNllVY3ZUj1Qyo5", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72cc12013001ac50e88e2de4714", "duo": 1}, {"v": "7", "name": "certified.druid.shit 7", "e": "", "id": "44YTRsuGnYamGyTQ9I0JFo", "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000d72c11809d091eebc72843be6154", "duo": 1}, {"v": "8", "name": "certified.druid.shit 8", "e": "", "id": "0iIYBuwsS9na4ZvbH4hamV", "img": "https://mosaic.scdn.co/300/ab67616d00001e0269dba868c715993d9a07c52cab67616d00001e0291415363bcd6f8ce087a584bab67616d00001e02be3d9d57a7eb83f7726a2a8aab67616d00001e02cd7bdb98c0e93109caf7f25a", "duo": 1}, {"v": "X", "name": "certified.druid.shit X", "e": "", "id": "2Trdpxwvg4YUe0ubxhIyMe", "img": "https://mosaic.scdn.co/300/ab67616d00001e02202a7ef552da05309930944cab67616d00001e0235b81826188bc39eaa23cacfab67616d00001e0272c7d130369763eefa8c3d18ab67616d00001e02c17ee429016ee5b11a2012d0", "duo": 1}]};
+const HG = Object.assign(DATA.hg, { desc:"Des petites pépites rapologiques. Toutes époques, tous genres confondus.",
+  chips:[["☁️ cloud rap","Moonrock — Down2earth · Ready To Eat — SahBabii"],["🌴 californie","Larry June & Alchemist"],
+         ["🥁 grosse trap","EST Gee · Foreverollin’ 🎺 · Gucci on Gucci"],["🕳️ underground","Danger Incorporated"]] });
+const LABEL = {mood:"MOOD", artists:"ARTIST", crews:"CREW", arch:"VOL"};
+const PLAY = '<span class="play"><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L14 8z"/></svg></span>';
+const sp = id => "https://open.spotify.com/playlist/"+id;
+const pad = n => String(n).padStart(2,"0");
+const src = a => a.art || a.img;
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("feature").innerHTML = `
+  <div class="cover" data-id="${HG.id}" data-name="${HG.name}" tabindex="0"><span class="idx">MOOD_01</span>
+    <img src="${src(HG)}" alt="${HG.name}">${PLAY}</div>
+  <div>
+    <h3>${HG.name} <span style="font-size:.6em">${HG.e}</span></h3>
+    <p>${HG.desc}</p>
+    <div class="chips">${HG.chips.map(([t,s])=>`<div class="chip"><b>${t}</b><span>${s}</span></div>`).join("")}</div>
+    <div class="links"><a class="lk" href="${sp(HG.id)}" target="_blank" rel="noopener">ouvrir dans spotify ↗</a></div>
+  </div>`;
+
+const off = {mood:1};
+for (const key of ["mood","artists","crews","arch"]) {
+  const list = DATA[key], o = off[key]||0;
+  document.querySelector(`[data-g="${key}"]`).innerHTML = list.map((a,i)=>`
+    <article class="card${a.duo?" duo":""}" data-id="${a.id}" data-name="${esc(a.name)}" tabindex="0">
+      <div class="cover"><span class="idx">${LABEL[key]}_${a.v||pad(i+1+o)}</span><img src="${src(a)}" alt="${esc(a.name)}" loading="lazy">${PLAY}</div>
+      <div class="meta"><span class="name">${esc(a.name)}${a.e?`<span class="e">${a.e}</span>`:""}</span>
+        <span class="links">${a.lore?`<a class="lk" href="${a.lore}" target="_blank" rel="noopener" title="lore.file">lore</a>`:""}<a class="lk" href="${sp(a.id)}" target="_blank" rel="noopener">↗</a></span></div>
+    </article>`).join("");
+  const n = list.length + o;
+  document.querySelector(`[data-c="${key}"]`).textContent = pad(n)+" / "+pad(n);
+}
+document.getElementById("n").textContent = 1 + ["mood","artists","crews","arch"].reduce((t,k)=>t+DATA[k].length,0);
+
+const dock = document.getElementById("dock"), player = document.getElementById("player"), np = document.getElementById("np");
+function play(el){
+  const id = el.dataset.id; if(!id) return;
+  player.src = `https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`;
+  np.textContent = el.dataset.name; dock.classList.add("open");
+  document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on"));
+  if(el.classList.contains("card")) el.classList.add("on");
+}
+function close(){ dock.classList.remove("open"); player.src="about:blank"; document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on")); }
+document.addEventListener("click", e=>{
+  if(e.target.closest("a")) return;
+  const el = e.target.closest(".card, .feature .cover"); if(el) play(el);
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Enter"){ const el=document.activeElement.closest?.(".card, .feature .cover"); if(el) play(el); }
+  if(e.key==="Escape") close();
+});
+document.getElementById("x").onclick = close;
+</script>
+</body>
+</html>
