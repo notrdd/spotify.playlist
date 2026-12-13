@@ -134,12 +134,56 @@
   .grid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
   .grid.sm .name{font-size:14px}.grid.sm .play{width:38px;height:38px}
   @media (max-width:760px){.tag{white-space:nowrap}.sec{flex-wrap:wrap;gap:10px 14px;margin-top:48px}.sec h2{font-size:26px;width:100%;order:2}.sec .count{order:1}.wrap{padding:0 18px}.nav a:not(.k){display:none}.grid.sm{grid-template-columns:repeat(3,1fr);gap:10px}.grid.sm .meta .links{display:none}}
+  .card.duo{display:none} body.all .card.duo{display:block}
+  .arch-wrap{display:none} body.all .arch-wrap{display:block}
+  body:not(.all) .nav a[href="#archives"]{display:none}
+  .more{margin:56px 0 0;display:flex;justify-content:center}
+  .more button{font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(13,11,23,.7);
+    border:1px dashed var(--line);border-radius:6px;padding:12px 18px;cursor:pointer;transition:.2s}
+  .more button:hover{color:var(--ink);border-color:var(--violet);background:rgba(167,123,255,.08)}
+  /* hero player */
+  .hero{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:34px;border:1px solid var(--line);border-radius:16px;padding:28px;
+    background:linear-gradient(135deg,rgba(91,52,201,.28),rgba(13,11,23,.7) 55%),radial-gradient(circle at 100% 0,rgba(63,123,255,.18),transparent 50%);
+    position:relative;overflow:hidden;box-shadow:0 30px 80px -40px rgba(167,123,255,.5)}
+  .hero .art{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .hero .art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.9);transition:filter .5s}
+  .hero .art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(140deg,#8a4dff,#2b4bff);mix-blend-mode:color;transition:opacity .5s}
+  .hero .art:hover img{filter:none}.hero .art:hover::before{opacity:0}
+  .hero .art .eq{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:3px;align-items:flex-end;height:22px}
+  .eq i{width:4px;background:var(--green);border-radius:1px;height:30%;box-shadow:0 0 8px var(--green)}
+  .playing .eq i{animation:eq .9s ease-in-out infinite}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
+  .hero h3{font-family:var(--disp);font-size:clamp(40px,6vw,76px);line-height:.95;font-weight:700}
+  .hero h3 i{font-style:normal;color:var(--violet);text-shadow:0 0 24px rgba(167,123,255,.6)}
+  .hmeta{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:10px 0 22px}
+  .now{display:flex;align-items:center;gap:16px}
+  .pp{flex:none;width:62px;height:62px;border-radius:50%;border:0;background:var(--violet);cursor:pointer;display:grid;place-items:center;
+    box-shadow:0 0 0 0 rgba(167,123,255,.55);transition:transform .2s}
+  .pp:hover{transform:scale(1.06)} .playing .pp{animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 16px rgba(167,123,255,0)}}
+  .pp svg{width:22px;height:22px;fill:#0b0816}
+  .nb{flex:none;background:none;border:1px solid var(--line);color:var(--muted);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:13px}
+  .nb:hover{color:var(--ink);border-color:var(--violet)}
+  .cur-t{min-width:0;flex:1}.cur-t b{display:block;font-family:var(--disp);font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cur-t span{color:var(--muted);font-size:12.5px}
+  .prog{margin:18px 0 6px;height:4px;background:var(--line);border-radius:2px;cursor:pointer;position:relative}
+  .prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:2px;box-shadow:0 0 12px rgba(167,123,255,.7)}
+  .times{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  .tl{list-style:none;margin-top:18px;max-height:236px;overflow:auto;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--violet-d) transparent}
+  .tl li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(34,29,56,.6);cursor:pointer;font-size:12.5px;transition:background .15s}
+  .tl li:hover{background:rgba(167,123,255,.08)} .tl li em{font-style:normal;color:var(--muted)}
+  .tl li .n{color:var(--muted);font-size:11px}.tl li .d{color:var(--muted);font-size:11px}
+  .tl li.on{background:rgba(60,242,160,.07)}.tl li.on .n{color:var(--green)}.tl li.on b{color:var(--green)}
+  .tl li b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .engine{margin-top:16px;border-radius:12px;overflow:hidden;opacity:.85}
+  .engine iframe{display:block}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding:16px;gap:20px}.hero .art{max-width:260px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="bar">
-    <span class="nav"><a class="k" href="#top"><b>signal</b> //</a><a href="#mood"><b>01</b> mood</a><a href="#artists"><b>02</b> artists</a><a href="#crews"><b>03</b> crews</a><a href="#archives"><b>04</b> archives</a></span>
+    <span class="nav"><a class="k" href="#top"><b>signal</b> //</a><a href="#player-sec"><b>00</b> player</a><a href="#mood"><b>01</b> mood</a><a href="#artists"><b>02</b> artists</a><a href="#crews"><b>03</b> crews</a><a href="#archives"><b>04</b> archives</a></span>
     <span><span class="dot"></span>online · <b id="n"></b> playlists</span>
   </div>
 
@@ -151,6 +195,26 @@
     <p class="lede"><span class="jp">音楽信号</span>Pépites, artistes, crews, archives. Les playlists sont mises à jour régulièrement. Clique une cover pour lancer le player.</p>
   </header>
 
+
+  <div class="sec" id="player-sec"><span class="tag">#00 — now playing</span><h2>whipp<i>.</i>music</h2><span class="count" id="hc"></span></div>
+  <section class="hero" id="hero">
+    <div class="art"><img id="hart" alt="whipp.music"><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+    <div>
+      <h3>whipp<i>.</i>music</h3>
+      <div class="hmeta" id="hmeta"></div>
+      <div class="now">
+        <button class="nb" id="prev" title="précédent">◀◀</button>
+        <button class="pp" id="pp" title="play / pause"><svg viewBox="0 0 16 16" id="ppi"><path d="M3 1.8v12.4L14 8z"/></svg></button>
+        <button class="nb" id="next" title="suivant">▶▶</button>
+        <div class="cur-t"><b id="ct">—</b><span id="ca">clique play pour lancer la transmission</span></div>
+      </div>
+      <div class="prog" id="prog"><i id="bar"></i></div>
+      <div class="times"><span id="tp">0:00</span><span id="td">0:00</span></div>
+      <ol class="tl" id="tl"></ol>
+      <div class="engine"><div id="engine"></div></div>
+    </div>
+  </section>
+
   <div class="sec" id="mood"><span class="tag">#01 — mood</span><h2>playlist<i>.</i>mood</h2><span class="count" data-c="mood"></span></div>
   <section class="feature" id="feature"></section>
   <section class="grid moodrow" data-g="mood"></section>
@@ -161,9 +225,13 @@
   <div class="sec" id="crews"><span class="tag">#03 — crews</span><h2>playlist<i>.</i>crew</h2><span class="count" data-c="crews"></span></div>
   <section class="grid" data-g="crews"></section>
 
+  <div class="more"><button id="more"></button></div>
+
+  <div class="arch-wrap">
   <div class="sec" id="archives"><span class="tag">#04 — archives</span><h2>certified<i>.</i>druid<i>.</i>shit</h2><span class="count" data-c="arch"></span></div>
   <p class="sub">// les vieilles compiles. dossier classé, ouvert au public.</p>
   <section class="grid sm" data-g="arch"></section>
+  </div>
 
   <footer><span>EOF // end of transmission<span class="cur"></span></span><span><a href="https://open.spotify.com/user/11143147946" target="_blank" rel="noopener">druid sur spotify ↗</a></span></footer>
 </div>
@@ -205,16 +273,26 @@ for (const key of ["mood","artists","crews","arch"]) {
       <div class="meta"><span class="name">${esc(a.name)}${a.e?`<span class="e">${a.e}</span>`:""}</span>
         <span class="links">${a.lore?`<a class="lk" href="${a.lore}" target="_blank" rel="noopener" title="lore.file">lore</a>`:""}<a class="lk" href="${sp(a.id)}" target="_blank" rel="noopener">↗</a></span></div>
     </article>`).join("");
-  const n = list.length + o;
-  document.querySelector(`[data-c="${key}"]`).textContent = pad(n)+" / "+pad(n);
+  const n = list.length + o, vis = list.filter(a=>!a.duo).length + o;
+  const c = document.querySelector(`[data-c="${key}"]`); c.dataset.vis = pad(vis)+" / "+pad(n); c.dataset.all = pad(n)+" / "+pad(n);
 }
-document.getElementById("n").textContent = 1 + ["mood","artists","crews","arch"].reduce((t,k)=>t+DATA[k].length,0);
+const ALL = 1 + ["mood","artists","crews","arch"].reduce((t,k)=>t+DATA[k].length,0);
+const HID = ["mood","artists","crews","arch"].reduce((t,k)=>t+DATA[k].filter(a=>a.duo).length,0);
+const more = document.getElementById("more");
+function view(all){
+  document.body.classList.toggle("all", all);
+  document.getElementById("n").textContent = all ? ALL : ALL-HID;
+  document.querySelectorAll("[data-c]").forEach(c=>c.textContent = all ? c.dataset.all : c.dataset.vis);
+  more.textContent = all ? "▴ masquer les "+HID+" playlists hors thème" : "▾ afficher les "+HID+" autres playlists";
+}
+more.onclick = () => view(!document.body.classList.contains("all"));
+view(false);
 
 const dock = document.getElementById("dock"), player = document.getElementById("player"), np = document.getElementById("np");
 function play(el){
   const id = el.dataset.id; if(!id) return;
   player.src = `https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`;
-  np.textContent = el.dataset.name; dock.classList.add("open");
+  np.textContent = el.dataset.name; dock.classList.add("open"); if(typeof ctrl!=='undefined'&&ctrl&&!paused) ctrl.pause();
   document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on"));
   if(el.classList.contains("card")) el.classList.add("on");
 }
@@ -228,6 +306,52 @@ document.addEventListener("keydown", e=>{
   if(e.key==="Escape") close();
 });
 document.getElementById("x").onclick = close;
+
+// ---- hero player (Spotify iFrame API, UI custom) ----
+const HERO = {"name": "whipp.music", "id": "5iFBDGD2jTYVnKVKKoHSRq", "img": "https://mosaic.scdn.co/640/ab67616d00001e02490a78c80a3d551f76e8d20fab67616d00001e02887b318f148e2b7052a8f614ab67616d00001e028fe24c3289268d8ff4534eb3ab67616d00001e02c74535eaf42c71b8fcc3b64e", "tracks": [{"u": "spotify:track:0ajV4CruxnkKgBS5Ww4MPC", "t": "21", "a": "BossMan Dlow", "d": 131011}, {"u": "spotify:track:0ouOFAkST5sCy2f2XLJHdP", "t": "SportsCenter", "a": "BossMan Dlow", "d": 143092}, {"u": "spotify:track:2n4CKcjm30m0Be4ZwdcaUV", "t": "Catch a Kill", "a": "Summrs", "d": 126008}, {"u": "spotify:track:4OLG0ScgjYaHqAor8IPIKW", "t": "How I'm Livin", "a": "BossMan Dlow", "d": 114000}, {"u": "spotify:track:1x1dUTGzdFeYKhIi5qCmB6", "t": "If It Don’t Make Money", "a": "Luh Tyler", "d": 152055}, {"u": "spotify:track:0d3FzZLzJuAMITQlAXc0EC", "t": "Keep Me Going", "a": "Fourfive", "d": 107574}, {"u": "spotify:track:0Bs68RQdZkscbBX34sbrM6", "t": "Ready 4 Whatever", "a": "Lamb$", "d": 131918}, {"u": "spotify:track:7oB3Sh2bsCdQiD3Jq8oLsF", "t": "Love My Tone", "a": "Fourfive", "d": 102119}, {"u": "spotify:track:3fJtiCnAuDPquMACUxiyls", "t": "Allat Playing", "a": "24Lik, 392 Lil Head", "d": 147855}, {"u": "spotify:track:7uSlNLvJRferRCVVGc5Yf3", "t": "Redbone", "a": "Tony Shhnow", "d": 159007}, {"u": "spotify:track:32ioWMgkyA6mFcXJMggBoz", "t": "GEEK TIMË", "a": "Yeat", "d": 170187}, {"u": "spotify:track:01ex9SiPPs8Q2WAup1I9Du", "t": "Neva Froze (feat. Chief Keef)", "a": "Doe Boy, Southside, Chief Keef", "d": 210508}, {"u": "spotify:track:182MuVfb2kDV9sEL0utqmi", "t": "The Rustlers", "a": "Young Nudy", "d": 198580}, {"u": "spotify:track:4NoqvSeTSVWO3vXG5IpdFw", "t": "Meech", "a": "Young Dolph", "d": 178382}, {"u": "spotify:track:1sSjQRvU86qX0hnHvcPCf2", "t": "Hells Hot", "a": "Tony Shhnow", "d": 123402}, {"u": "spotify:track:2tdubVE0KJolFEz4iKnmg4", "t": "I Love You, But...", "a": "CEO Trayle", "d": 170526}, {"u": "spotify:track:73nX7BaV2Rat4AFVNV3YGR", "t": "Us Vs. Them", "a": "$uicideboy$", "d": 184633}, {"u": "spotify:track:1g93upxwFhq1vg0OPYTq2r", "t": "Jugg", "a": "Young Nudy", "d": 159701}, {"u": "spotify:track:33BK5FWHPUNWZrKsGCXRUZ", "t": "Kansas (feat. Jim Jones)", "a": "Gucci Mane, Jim Jones", "d": 264777}, {"u": "spotify:track:6mtLDuDQVNU3PHr804E5WQ", "t": "Doin it", "a": "Sosamann", "d": 194071}, {"u": "spotify:track:32vHVEjpoHdRN9Yxz8Edd1", "t": "5 P's", "a": "Tony Shhnow", "d": 180871}, {"u": "spotify:track:5tg05lpcAzMtOH3O3pSNEx", "t": "Done Witchu", "a": "Ballout, Shawn Ferrari, Veeze", "d": 212129}, {"u": "spotify:track:0tYF4y9eEqlev1rAzHzEy6", "t": "Offloading", "a": "Curren$y, Harry Fraud", "d": 126315}, {"u": "spotify:track:5y3H6YgjFRK2jQJsyrqle8", "t": "Sea Bass", "a": "Valee, Harry Fraud", "d": 183132}, {"u": "spotify:track:5M9WY7HU9iRl9oj9mCAR39", "t": "4AM", "a": "Le$", "d": 204826}, {"u": "spotify:track:30gfdRcmHb0v3SvOlj68Bx", "t": "I Really Did", "a": "Z Money", "d": 123413}, {"u": "spotify:track:4ZR9C9Ccf1nmEJN9765N2O", "t": "KitKat", "a": "Young Nudy", "d": 178280}, {"u": "spotify:track:61XiLpHEKartcb2POBsv2A", "t": "Old School", "a": "Young Nudy", "d": 200255}, {"u": "spotify:track:6kkGAeGS3oohGek9gje6KJ", "t": "Wat it feel lykë", "a": "Yeat", "d": 130000}, {"u": "spotify:track:5ClnW65Z82Mqu4QFwf69YU", "t": "Now I'm Up to My Neck with Offers", "a": "$uicideboy$", "d": 167014}, {"u": "spotify:track:13auivFxxFsu5QkvUR0ser", "t": "Pulled Up", "a": "Young Dolph, 2 Chainz", "d": 217991}, {"u": "spotify:track:4aJl4oHd8CKjRqD3YeOxIo", "t": "Pop Music", "a": "Gucci Mane", "d": 199466}, {"u": "spotify:track:0hf1hKjQ3POPVRisignqx1", "t": "Real Trapper", "a": "Bankroll Fresh", "d": 173613}, {"u": "spotify:track:7eoFH1M3SdF7qrHyf2E5eI", "t": "Van Damme", "a": "Bankroll Fresh", "d": 184413}, {"u": "spotify:track:2KKtf3bjhRzoqpO2P4Znke", "t": "Gangsta Shit/Jack n Jill", "a": "CHASETHEMONEY", "d": 213237}, {"u": "spotify:track:1lH9ZH5xMImaLdYkgw8yLP", "t": "I Got Whatever", "a": "Valee", "d": 123494}, {"u": "spotify:track:3NRpNPJmhZF6VbSr769oNn", "t": "Luh gëek", "a": "Yeat", "d": 175920}, {"u": "spotify:track:6IyoLWzljeR3ldQo4KWHT6", "t": "Out thë way", "a": "Yeat", "d": 150241}, {"u": "spotify:track:2O3hkB4iZonOxvwmMfmBFE", "t": "WONT GO, CANT GO", "a": "Germ", "d": 122161}, {"u": "spotify:track:30UdcE73xUzIaOPd8EsxrR", "t": "PULLING UP (feat. $uicideboy$)", "a": "Germ, $uicideboy$", "d": 213159}, {"u": "spotify:track:3aaGe1SW4zLL4aCsVBFxuZ", "t": "Yak Flow", "a": "Real Slummy", "d": 158274}, {"u": "spotify:track:1GKhgWgDgMrpOZLfarTehD", "t": "Nouveau Hustle", "a": "Jeune LC", "d": 184639}, {"u": "spotify:track:3FmX2ljefRaAKAqm0oOqdQ", "t": "Best Rapper Alive", "a": "SpaceGhostPurrp", "d": 78808}, {"u": "spotify:track:2pmYug1wWd0WoK5tpbsbKL", "t": "Dead People", "a": "21 Savage", "d": 147426}, {"u": "spotify:track:4zNGRfNydL4HjQ6uRK7orG", "t": "Chamber Brothers", "a": "Icewear Vezzo", "d": 181394}, {"u": "spotify:track:5zlNzY4nzIDlmimIKBPIo1", "t": "1st Place", "a": "BlueBucksClan", "d": 161071}, {"u": "spotify:track:5JVUoJCD7f8iUXrveaQpuw", "t": "TOP TAKER (feat. Big Flame 8)", "a": "Doe Boy, Big Flame 8", "d": 154612}, {"u": "spotify:track:4rIvUwEGdXKFdRusEKSg6p", "t": "Stick Drill 2018", "a": "SpaceGhostPurrp", "d": 229433}, {"u": "spotify:track:70nCo80jsbSeGtQWiUGajl", "t": "All The Time 2", "a": "Wintertime", "d": 150270}, {"u": "spotify:track:0U8YtUWTQu79hBYjixcjfe", "t": "Uglier", "a": "$uicideboy$", "d": 158302}, {"u": "spotify:track:6sfyAMnMQVO57M6BrDkdiq", "t": "Don't Lose Hope", "a": "Ramirez", "d": 173440}, {"u": "spotify:track:08ersI6HDYTUvRhImM6koy", "t": "KILLA SEASON", "a": "SosMula", "d": 190853}, {"u": "spotify:track:6ys7svggZ5Faq9UnE2rPbu", "t": "SUPER SOAKA", "a": "City Morgue, SosMula", "d": 78637}, {"u": "spotify:track:16baqMZALb4ZqgteQXWLrO", "t": "Dodged Indightment", "a": "Z Money", "d": 160670}, {"u": "spotify:track:1IpnuQro6P1sTnpeNU4Mvv", "t": "Gucci Luger", "a": "Tre Pierre, CHASETHEMONEY, Lex Luger", "d": 180071}, {"u": "spotify:track:0iCk3PxmisD8uRUHdt5K2l", "t": "Want Me Dead", "a": "Foogiano", "d": 180600}, {"u": "spotify:track:5myF8ZuVc1D363MkDJRDfv", "t": "THE COSTËS", "a": "Yeat", "d": 153835}, {"u": "spotify:track:4waMhvyyXY36nKEE5yebc0", "t": "Skip Skool", "a": "Doe Boy", "d": 190530}, {"u": "spotify:track:5rBuydRwRo5qCC162MVcuZ", "t": "High!", "a": "Curren$y", "d": 135497}, {"u": "spotify:track:60CCys5tJ53AQe7FRALlMO", "t": "Calico From Mehico", "a": "Summrs", "d": 142966}, {"u": "spotify:track:7EgThh6AbBM6nWs4XOPx2T", "t": "Impala", "a": "Young Nudy", "d": 185800}, {"u": "spotify:track:2085gIIfXHq28mn0ro2GDF", "t": "Pay the Mob", "a": "King Hendrick$", "d": 188133}, {"u": "spotify:track:4RAEDk7jTi9C6MFtJhBg1t", "t": "Crazy Bet", "a": "King Hendrick$", "d": 120115}, {"u": "spotify:track:3Ygb9jYG5TeibrrKJzCPmV", "t": "ORCHESTRATË", "a": "Yeat", "d": 173096}, {"u": "spotify:track:7qbeqrDaFYNFS7cotyXLkv", "t": "FOG OF WAR", "a": "Lil' Rocketman, Robbgikma, SorryMane, Fck", "d": 141913}, {"u": "spotify:track:36NSUB8wlG2cDUUDoHFIWl", "t": "Bussin", "a": "Ginn Lee", "d": 86616}, {"u": "spotify:track:5rOuSdd53PKz3dOnYIFQVY", "t": "ROAD RAGE!", "a": "HXG", "d": 135000}, {"u": "spotify:track:2Gpra5OwSBeTQ8vZcTs1Pw", "t": "DARKSIDE", "a": "Kenny Mason", "d": 205920}, {"u": "spotify:track:4WdR1efRlRukJmk6msmJsI", "t": "Expensive Lemonade", "a": "Larry June", "d": 149352}, {"u": "spotify:track:0KtP03vXM9IL1OpVWMxB3z", "t": "Going Long (feat. Babyface Ray)", "a": "G.T., Babyface Ray", "d": 209233}, {"u": "spotify:track:0uIHb9zAZZ9O1uHsHRu5ih", "t": "Tha Block Is Hot", "a": "Valee", "d": 83334}]};
+const fmt = ms => { const s=Math.floor(ms/1000); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const heroEl = document.getElementById("hero");
+document.getElementById("hart").src = HERO.img;
+const totMin = Math.round(HERO.tracks.reduce((t,x)=>t+x.d,0)/60000);
+document.getElementById("hmeta").textContent = `${HERO.tracks.length} titres · ${Math.floor(totMin/60)} h ${String(totMin%60).padStart(2,"0")} · curated by druid`;
+document.getElementById("hc").textContent = pad(HERO.tracks.length)+" tracks";
+const tl = document.getElementById("tl");
+tl.innerHTML = HERO.tracks.map((t,i)=>`<li data-i="${i}"><span class="n">${pad(i+1)}</span><span><b>${esc(t.t)}</b><em>${esc(t.a)}</em></span><span class="d">${fmt(t.d)}</span></li>`).join("");
+let ctrl=null, cur=-1, paused=true, lastPos=0, dur=0, advancing=false;
+const PLAYI='<path d="M3 1.8v12.4L14 8z"/>', PAUSEI='<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>';
+function ui(){
+  heroEl.classList.toggle("playing", !paused);
+  document.getElementById("ppi").innerHTML = paused ? PLAYI : PAUSEI;
+  tl.querySelectorAll("li").forEach(li=>li.classList.toggle("on", +li.dataset.i===cur));
+  if(cur>=0){ const t=HERO.tracks[cur]; document.getElementById("ct").textContent=t.t; document.getElementById("ca").textContent=t.a; }
+}
+function playTrack(i){
+  if(!ctrl) return;
+  cur = (i+HERO.tracks.length)%HERO.tracks.length; advancing=false;
+  ctrl.loadUri(HERO.tracks[cur].u); ctrl.play();
+  closeDock(); ui();
+  tl.querySelector(`li[data-i="${cur}"]`)?.scrollIntoView({block:"nearest"});
+}
+window.onSpotifyIframeApiReady = API => {
+  API.createController(document.getElementById("engine"), {uri:HERO.tracks[0].u, width:"100%", height:80}, c => {
+    ctrl = c;
+    c.addListener("playback_update", e => {
+      const d = e.data; paused = d.isPaused; dur = d.duration||dur; lastPos = d.position||0;
+      document.getElementById("bar").style.width = dur ? (100*lastPos/dur)+"%" : 0;
+      document.getElementById("tp").textContent = fmt(lastPos); document.getElementById("td").textContent = fmt(dur);
+      if(cur<0 && !paused) cur=0;
+      if(!advancing && cur>=0 && dur && d.isPaused && lastPos>=dur-700){ advancing=true; setTimeout(()=>playTrack(cur+1),400); }
+      ui();
+    });
+  });
+};
+document.getElementById("pp").onclick = () => { if(!ctrl) return; if(cur<0) return playTrack(0); closeDock(); ctrl.togglePlay(); };
+document.getElementById("next").onclick = () => playTrack(cur+1);
+document.getElementById("prev").onclick = () => (lastPos>3000 && ctrl) ? ctrl.seek(0) : playTrack(cur-1);
+tl.onclick = e => { const li=e.target.closest("li"); if(li) playTrack(+li.dataset.i); };
+document.getElementById("prog").onclick = e => { if(!ctrl||!dur) return; const r=e.currentTarget.getBoundingClientRect(); ctrl.seek(((e.clientX-r.left)/r.width)*dur/1000); };
+function closeDock(){ if(dock.classList.contains("open")) close(); }
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
